@@ -7,10 +7,10 @@
 | Mező | Érték |
 |---|---|
 | Dátum | 2026-12-15 |
-| Verzió | 0.1.0 (projekt előkészítés) |
-| Aktuális hét | 0. hét – Előkészítés (kész), 1. hét következik |
-| Aktuális mérföldkő | M1 – Repo + környezet + első ping prototípus (nem elkezdve) |
-| Következő munkamenet | **W1S1** – Arch Linux környezet, venv, Git repo létrehozása és első push |
+| Verzió | 0.1.0 (előkészítés + W1S1) |
+| Aktuális hét | 1. hét – Projektindítás és fejlesztői környezet |
+| Aktuális mérföldkő | M1 – Repo + környezet + első ping prototípus (folyamatban) |
+| Következő munkamenet | **W1S2** – Config betöltés, csomagváz, `python -m nexora` CLI |
 | Tesztek állapota | Nincs még teszt (kód még nincs) |
 | Blokkoló hibák | Nincs |
 
@@ -33,10 +33,11 @@
 - [x] Git/GitHub tananyag (`docs/14_GITHUB_GUIDE.md`)
 - [x] `README.md`, `.gitignore`, `config/config.example.yaml`, `requirements.txt`, `pyproject.toml`
 - [x] Mappastruktúra létrehozva
+- [x] W1S1 – Fejlesztői környezet, venv, Git repo és első push (2026-12-15)
 
 ## Folyamatban lévő feladatok
 
-- Nincs. (A következő lépés a W1S1 munkamenet.)
+- Nincs. (A következő lépés a W1S2 munkamenet.)
 
 ## Hátralévő feladatok (összefoglaló)
 
@@ -54,16 +55,15 @@ Részletek: `docs/02_ROADMAP.md`, `docs/03_TASKS.md`.
 
 ## Következő munkamenet pontos feladata
 
-**W1S1 – Fejlesztői környezet és GitHub repó létrehozása (60 perc)**
+**W1S2 – Konfiguráció és az első Python modul (45 perc)**
 
-1. `sudo pacman -S --needed python python-pip git iputils iproute2 base-devel`
-2. `git config --global user.name/user.email`, `git config --global init.defaultBranch main`
-3. `python -m venv .venv` és `source .venv/bin/activate`
-4. GitHubon új **public** repo `NeXora` létrehozása (README nélkül).
-5. `git init`, `git add .`, `git commit`, `git remote add origin ...`, `git push -u origin main` (részletesen: `docs/14_GITHUB_GUIDE.md`).
-6. Ellenőrzés: `git status` tiszta, GitHubon látszik a dokumentáció.
+1. `src/nexora/__init__.py` – `__version__ = "0.1.0"`.
+2. `src/nexora/config.py` – a `config/config.yaml` betöltése (`pathlib`, PyYAML) és alap validáció. Hiányzó vagy hibás fájl esetén érthető hibaüzenet.
+3. `src/nexora/__main__.py` – `argparse`: `--version` és `--config` opciók.
+4. Ellenőrzés: `python -m nexora --version` kiírja a verziót; a config betöltődik. Rossz config fájlnév → érthető hiba, nem összeomlás.
 
-Elfogadási kritérium: a repó fel van töltve, a push sikeres, a repóban nincs `.venv`, adatbázis, napló.
+Elfogadási kritérium: hibás vagy hiányzó config esetén a program magyarázó hibát ad; a `config/config.yaml` nincs a gitben.
+Részletek: `docs/02_ROADMAP.md` → W1S2.
 
 ## Munkamenet-napló
 
@@ -71,21 +71,13 @@ Minden munkamenet végén másolható sablon:
 
 ```markdown
 ### Munkamenet W1S1 – 2026-12-15 (időtartam: 60 perc)
-- Elvégzett feladatok: 
- venv létrehozása, függőségek telepítése, Git repó inicializálása (main ág), fájlok előkészítése commitra. GitHub repo és első push: még hátra.
-
+- Elvégzett feladatok:
 - Módosított / létrehozott fájlok:
-`.gitignore` (2 új sor), `.git/`, `.venv/` (nem kerül a repóba).
 - Újonnan megtanult fogalmak:
-virtuális környezet (venv), `git init`, `git add`, staging area, `.gitignore`, `main` ág.
 - Hibák és megoldásuk:
-`pip install` ERRNO2 – rossz mappából futtatva; megoldás: `.venv/Scripts/pip.exe`. A `git init` `master` ágat csinált → `git branch -m main`.
 - Tesztek eredménye (`pytest -q`):
-„no tests ran” (még nincs teszt – normális).
 - Aktuális projektállapot:
- 0.1.0 – környezet kész, commit és push következik.
 - Következő munkamenet pontos feladata:
-W1S1 befejezése (commit + GitHub push), majd W1S2.
 ```
 
 ### Munkamenet 0 – 2026-12-15 – Projekt előkészítés
@@ -96,3 +88,12 @@ W1S1 befejezése (commit + GitHub push), majd W1S2.
 - Tesztek eredménye: nincs még kód.
 - Aktuális projektállapot: 0.1.0 – előkészítés kész, fejlesztés 1. héten indul.
 - Következő munkamenet pontos feladata: W1S1 (környezet + GitHub repo + első push).
+
+### Munkamenet W1S1 – 2026-12-15 (időtartam: kb. 90 perc)
+- Elvégzett feladatok: venv létrehozása, függőségek telepítése, Git repo inicializálása (`main` ág), GitHub repo létrehozása, első commit és push (`9770e98`, `2fb706d`).
+- Módosított / létrehozott fájlok: `.gitignore` (2 új sor), `.git/`, `.venv/` (nem kerül a repóba), `docs/03_TASKS.md`, `docs/10_PROGRESS.md`.
+- Újonnan megtanult fogalmak: virtuális környezet (venv), `git init`, `git add`, staging area, `.gitignore`, `main` ág, remote, push.
+- Hibák és megoldásuk: `pip install` ERRNO2 – rossz mappából futtatva; megoldás: `.venv/Scripts/pip.exe`. A `git init` `master` ágat csinált → `git branch -m main`. A W1S1 napló először a sablon kódblokkjába került → átkerült a Munkamenet 0 bejegyzés alá.
+- Tesztek eredménye (`pytest -q`): „no tests ran” (még nincs teszt – normális).
+- Aktuális projektállapot: 0.1.0 – környezet és repo kész, W1S2 következik.
+- Következő munkamenet pontos feladata: W1S2 – config betöltés, csomagváz, `python -m nexora` CLI.

@@ -6,10 +6,10 @@ A részletes feladatleírások (11 ponttal) a `docs/02_ROADMAP.md`-ban vannak.
 
 ## Összesítő
 
-| Kategória | Darab | Kész | Folyamatban | Todo |
-|---|---|---|---|---|
-| Előkészítés / dokumentáció | 18 | 18 | 0 | 0 |
-| Fejlesztési feladatok (W1S1 – W8S3) | 24 | 0 | 0 | 24 |
+| Kategória                           | Darab | Kész | Folyamatban | Todo |
+| ----------------------------------- | ----- | ---- | ----------- | ---- |
+| Előkészítés / dokumentáció          | 18    | 18   | 0           | 0    |
+| Fejlesztési feladatok (W1S1 – W8S3) | 24    | 1    | 0           | 23   |
 
 > Frissítés minden munkamenet után! Az aktuális állapot részletesen: `docs/10_PROGRESS.md`.
 
@@ -42,11 +42,11 @@ A részletes feladatleírások (11 ponttal) a `docs/02_ROADMAP.md`-ban vannak.
 
 ## 1. hét – Projektindítás és fejlesztői környezet
 
-| ID | Feladat | Prio | Idő | Elfogadási kritérium | Státusz |
-|---|---|---|---|---|---|
-| W1S1 | Arch Linux környezet, venv, Git beállítás, repo és első push | P0 | 60 perc | `git push` sikeres; venv aktív; nincs tiltott fájl a repóban | [ ] |
-| W1S2 | Config betöltés, csomagváz, `python -m nexora` CLI | P0 | 45 perc | Program betölti a configot; hibás config érthető hiba | [ ] |
-| W1S3 | Ping prototípus (`diagnostics/ping.py`) | P0 | 45 perc | Elérhető és elérhetetlen címre helyes eredmény | [ ] |
+| ID   | Feladat                                                      | Prio | Idő     | Elfogadási kritérium                                         | Státusz |
+| ---- | ------------------------------------------------------------ | ---- | ------- | ------------------------------------------------------------ | ------- |
+| W1S1 | Arch Linux környezet, venv, Git beállítás, repo és első push | P0   | 60 perc | `git push` sikeres; venv aktív; nincs tiltott fájl a repóban | [x]     |
+| W1S2 | Config betöltés, csomagváz, `python -m nexora` CLI           | P0   | 45 perc | Program betölti a configot; hibás config érthető hiba        | [ ]     |
+| W1S3 | Ping prototípus (`diagnostics/ping.py`)                      | P0   | 45 perc | Elérhető és elérhetetlen címre helyes eredmény               | [ ]     |
 
 **M1:** Repo + környezet + ping prototípus. Státusz: [ ]
 
