@@ -1,0 +1,22 @@
+# NeXora – Python függőségek
+# Telepítés aktív venv-ben: pip install -r requirements.txt
+
+# Web backend / REST API
+fastapi
+uvicorn[standard]
+pydantic
+
+# Konfiguráció
+PyYAML
+
+# Hálózati diagnosztika
+dnspython
+
+# Riportok (PDF, grafikonok)
+reportlab
+matplotlib
+
+# Tesztelés
+pytest
+pytest-asyncio
+httpx

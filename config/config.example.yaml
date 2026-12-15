@@ -1,0 +1,60 @@
+# NeXora – példakonfiguráció
+# Másold le config/config.yaml néven, és a saját hálózatodra állítsd be:
+#   cp config/config.example.yaml config/config.yaml
+# A config/config.yaml NINCS a git repóban (gitignore).
+#
+# BIZTONSÁG: csak saját vagy kifejezetten engedélyezett hálózaton használd!
+
+app:
+  version: "0.1.0"
+  log_level: "INFO"            # DEBUG / INFO / WARNING / ERROR
+
+database:
+  path: "data/nexora.db"
+
+network:
+  # A figyelendő alhálózatok CIDR formátumban.
+  # Csak privát tartomány, legfeljebb /24 (a program elutasítja a nagyobbat/
+  # publikusat, ha az allow_public false).
+  # Ha üres lista és local_only_default true, a helyi alhálózatot használja.
+  allowed_cidrs:
+    - "192.168.1.0/24"
+  allow_public: false
+  max_hosts: 254
+  local_only_default: true
+
+ping:
+  count: 4                     # elküldött ICMP csomagok egy mérésben
+  timeout_sec: 1               # egy csomag várakozási ideje
+  interval_sec: 1              # csomagok között
+
+ports:
+  timeout_sec: 0.5             # kapcsolat időkorlát portonként
+  max_ports: 64                # egy vizsgálat maximális portszáma (SEC-04)
+  default_range: "1-1024"      # alap porttartomány
+  allowed_targets:             # CSAK ezeken a címeken futhat portellenőrzés
+    - "192.168.1.10"
+    - "127.0.0.1"
+
+dns:
+  server: null                 # null = a rendszer névszervere; vagy pl. "1.1.1.1"
+  timeout_sec: 2
+  check_domains:               # a monitor folyamatosan ellenőrzi ezeket
+    - "example.com"
+
+monitor:
+  interval_sec: 60             # mérési ciklusok között (mp)
+  discover_each_cycle: true    # minden ciklusban új eszközöket is keres
+
+alerts:
+  offline_after_failures: 2    # ennyi sikertelen mérés után offline riasztás
+  high_latency_ms: 150         # RTT küszöb (ms)
+  long_outage_min: 10          # hosszú kimaradás küszöb (perc)
+  new_device:
+    enabled: true
+  dns_error:
+    enabled: true
+
+web:
+  host: "127.0.0.1"            # alapból csak a saját gépről érhető el (SEC-07)
+  port: 8000

@@ -1,0 +1,59 @@
+# NeXora – .gitignore
+# Cél: forrás- és dokumentációs fájlok kerüljenek a repóba, a helyi környezet és
+# a generált / érzékeny adatok ne.
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.python-version
+
+# Teszt- és típusellenőrző gyorsítótár
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Környezeti változók és titkok
+.env
+.env.*
+*.pem
+*.key
+secrets.yaml
+
+# Helyi (személyes) konfiguráció – csak a config.example.yaml kerül fel!
+config/config.yaml
+config/*.local.yaml
+
+# Adatbázis és naplók
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+logs/*.log
+logs/*.log.*
+
+# Generált riportok
+reports/*.csv
+reports/*.pdf
+reports/*.png
+reports/*.html
+
+# Helyi dokumentációs csomag és az eredeti feladatleírás (nem a projekt része)
+NeXora_dokumentacio.zip
+NeXora_projektindito_prompt.txt
+
+# Operációs rendszer / szerkesztő
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
