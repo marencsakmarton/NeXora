@@ -70,14 +70,22 @@ Elfogadási kritérium: a repó fel van töltve, a push sikeres, a repóban ninc
 Minden munkamenet végén másolható sablon:
 
 ```markdown
-### Munkamenet W?S? – ÉÉÉÉ-HH-NN (időtartam: __ perc)
-- Elvégzett feladatok:
+### Munkamenet W1S1 – 2026-12-15 (időtartam: 60 perc)
+- Elvégzett feladatok: 
+ venv létrehozása, függőségek telepítése, Git repó inicializálása (main ág), fájlok előkészítése commitra. GitHub repo és első push: még hátra.
+
 - Módosított / létrehozott fájlok:
+`.gitignore` (2 új sor), `.git/`, `.venv/` (nem kerül a repóba).
 - Újonnan megtanult fogalmak:
+virtuális környezet (venv), `git init`, `git add`, staging area, `.gitignore`, `main` ág.
 - Hibák és megoldásuk:
+`pip install` ERRNO2 – rossz mappából futtatva; megoldás: `.venv/Scripts/pip.exe`. A `git init` `master` ágat csinált → `git branch -m main`.
 - Tesztek eredménye (`pytest -q`):
+„no tests ran” (még nincs teszt – normális).
 - Aktuális projektállapot:
+ 0.1.0 – környezet kész, commit és push következik.
 - Következő munkamenet pontos feladata:
+W1S1 befejezése (commit + GitHub push), majd W1S2.
 ```
 
 ### Munkamenet 0 – 2026-12-15 – Projekt előkészítés
