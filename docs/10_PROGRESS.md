@@ -6,16 +6,15 @@
 
 | Mező | Érték |
 |---|---|
-| Dátum | 2026-12-15 |
-| Verzió | 0.1.0 (előkészítés + W1S1) |
+| Dátum | 2026-12-16 |
+| Verzió | 0.1.0 (előkészítés + W1S1–W1S2) |
 | Aktuális hét | 1. hét – Projektindítás és fejlesztői környezet |
 | Aktuális mérföldkő | M1 – Repo + környezet + első ping prototípus (folyamatban) |
-| Következő munkamenet | **W1S2** – Config betöltés, csomagváz, `python -m nexora` CLI |
-| Tesztek állapota | Nincs még teszt (kód még nincs) |
+| Következő munkamenet | **W1S3** – Első ping prototípus és hálózati alapok |
+| Tesztek állapota | Nincs még teszt (a pytest beállítva, tesztfájl még nincs) |
 | Blokkoló hibák | Nincs |
 
 ## Elvégzett feladatok
-
 - [x] Megvalósíthatósági elemzés és technológiai döntések (`docs/00_FEASIBILITY_AND_TECH_STACK.md`)
 - [x] Project Charter (`docs/01_PROJECT_CHARTER.md`)
 - [x] 8 hetes ütemterv (`docs/02_ROADMAP.md`) – 24 munkamenet részletes leírással
@@ -34,14 +33,15 @@
 - [x] `README.md`, `.gitignore`, `config/config.example.yaml`, `requirements.txt`, `pyproject.toml`
 - [x] Mappastruktúra létrehozva
 - [x] W1S1 – Fejlesztői környezet, venv, Git repo és első push (2026-12-15)
+- [x] W1S2 – Config betöltés, csomagváz, `python -m nexora` CLI (2026-12-16)
 
 ## Folyamatban lévő feladatok
 
-- Nincs. (A következő lépés a W1S2 munkamenet.)
+- Nincs. (A következő lépés a W1S3 munkamenet.)
 
 ## Hátralévő feladatok (összefoglaló)
 
-- 1. hét: W1S1, W1S2, W1S3 → M1
+- 1. hét: W1S3 → M1
 - 2. hét: W2S1, W2S2, W2S3 → M2
 - 3. hét: W3S1, W3S2, W3S3 → M3
 - 4. hét: W4S1, W4S2, W4S3 → M4
@@ -55,45 +55,49 @@ Részletek: `docs/02_ROADMAP.md`, `docs/03_TASKS.md`.
 
 ## Következő munkamenet pontos feladata
 
-**W1S2 – Konfiguráció és az első Python modul (45 perc)**
+**W1S3 – Első ping prototípus és hálózati alapok (45 perc)**
 
-1. `src/nexora/__init__.py` – `__version__ = "0.1.0"`.
-2. `src/nexora/config.py` – a `config/config.yaml` betöltése (`pathlib`, PyYAML) és alap validáció. Hiányzó vagy hibás fájl esetén érthető hibaüzenet.
-3. `src/nexora/__main__.py` – `argparse`: `--version` és `--config` opciók.
-4. Ellenőrzés: `python -m nexora --version` kiírja a verziót; a config betöltődik. Rossz config fájlnév → érthető hiba, nem összeomlás.
+1. Kézzel: `ping -c 1 -W 1 127.0.0.1` és `ping -c 1 -W 1 1.1.1.1` – a kimenet megfigyelése.
+2. `src/nexora/diagnostics/__init__.py`.
+3. `src/nexora/diagnostics/ping.py`: `PingResult` dataclass (`target`, `success`, `rtt_ms`, `packet_loss_pct`, `error`) és `ping_host(target, count, timeout)` függvény; platformfüggő paraméterek (Linux `-c`, `-W`; Windows `-n`, `-w`).
+4. `python -m nexora ping <cím>` alparancs bekötése a `src/nexora/__main__.py`-ba.
+5. Ellenőrzés: `127.0.0.1` → online és RTT; `192.0.2.1` → `success=False`, hibaüzenet, a program nem áll le.
 
-Elfogadási kritérium: hibás vagy hiányzó config esetén a program magyarázó hibát ad; a `config/config.yaml` nincs a gitben.
-Részletek: `docs/02_ROADMAP.md` → W1S2.
+Elfogadási kritérium: a `ping_host` mindkét esetben gyorsan (≤ 3 s) visszatér értelmes eredménnyel; a kód a `docs/08_DEVELOPMENT_GUIDE.md` stílusát követi.
+Részletek: `docs/02_ROADMAP.md` → W1S3.
 
 ## Munkamenet-napló
-
 Minden munkamenet végén másolható sablon:
 
 ```markdown
-### Munkamenet W1S1 – 2026-12-15 (időtartam: 60 perc)
-- Elvégzett feladatok:
-- Módosított / létrehozott fájlok:
-- Újonnan megtanult fogalmak:
-- Hibák és megoldásuk:
-- Tesztek eredménye (`pytest -q`):
-- Aktuális projektállapot:
-- Következő munkamenet pontos feladata:
-```
+## Munkamenet-napló
 
-### Munkamenet 0 – 2026-12-15 – Projekt előkészítés
-- Elvégzett feladatok: teljes dokumentációs csomag, mappastruktúra, alap konfiguráció létrehozása.
-- Módosított / létrehozott fájlok: `README.md`, `.gitignore`, `docs/00–14*.md`, `config/config.example.yaml`, `requirements.txt`, `pyproject.toml`, mappák.
-- Újonnan megtanult fogalmak: (tervezési fázis – a technológiai döntések indoklása a `00_FEASIBILITY_AND_TECH_STACK.md`-ben).
-- Hibák és megoldásuk: nincs.
-- Tesztek eredménye: nincs még kód.
-- Aktuális projektállapot: 0.1.0 – előkészítés kész, fejlesztés 1. héten indul.
-- Következő munkamenet pontos feladata: W1S1 (környezet + GitHub repo + első push).
+### W1S2 – Konfiguráció és az első Python modul (2026-12-16)
 
-### Munkamenet W1S1 – 2026-12-15 (időtartam: kb. 90 perc)
-- Elvégzett feladatok: venv létrehozása, függőségek telepítése, Git repo inicializálása (`main` ág), GitHub repo létrehozása, első commit és push (`9770e98`, `2fb706d`).
-- Módosított / létrehozott fájlok: `.gitignore` (2 új sor), `.git/`, `.venv/` (nem kerül a repóba), `docs/03_TASKS.md`, `docs/10_PROGRESS.md`.
-- Újonnan megtanult fogalmak: virtuális környezet (venv), `git init`, `git add`, staging area, `.gitignore`, `main` ág, remote, push.
-- Hibák és megoldásuk: `pip install` ERRNO2 – rossz mappából futtatva; megoldás: `.venv/Scripts/pip.exe`. A `git init` `master` ágat csinált → `git branch -m main`. A W1S1 napló először a sablon kódblokkjába került → átkerült a Munkamenet 0 bejegyzés alá.
-- Tesztek eredménye (`pytest -q`): „no tests ran” (még nincs teszt – normális).
-- Aktuális projektállapot: 0.1.0 – környezet és repo kész, W1S2 következik.
-- Következő munkamenet pontos feladata: W1S2 – config betöltés, csomagváz, `python -m nexora` CLI.
+Elkészült:
+- PyYAML felvéve a függőségek közé (`requirements.txt`, `pyproject.toml`)
+- `config/config.example.yaml` példa fájl a repóban (T-16)
+- `config/config.yaml` létrehozva helyben a példából (gitignore védi, nem kerül a repóba)
+- `src/nexora/__init__.py`: `__version__ = "0.1.0"`
+- `src/nexora/config.py`: `ConfigError`, `DEFAULT_CONFIG_PATH`, `load_config(path=None)`, `yaml.safe_load`, validáció
+- `src/nexora/__main__.py`: CLI belépési pont, `--version`, `--config`, magyar hibaüzenet `ConfigError` esetén, `return 1`
+- `src/nexora/` csomagváz mappák: alerts, diagnostics, discovery, monitoring, reports, storage, topology, web
+
+Hibák és megoldások:
+- `No module named nexora.__main__; 'nexora' is a package and cannot be directly executed`
+  → hiányzó `src/nexora/__main__.py` pótolva.
+- `ImportError: cannot import name 'any' from 'typing'` a `config.py` 4. sorában
+  → `from typing import any` javítva `from typing import Any`-ra.
+
+Ellenőrzés:
+- `python -m nexora --version` → `NeXora 0.1.0`
+- `python -m nexora --help` → usage: nexora [-h] [--version] [--config FÁJL]
+- `python -m nexora` → `NeXora 0.1.0 - konfiguráció betöltve: config/config.yaml`
+- `python -m nexora --config config/nincs_ilyen.yaml` → `Hiba: A konfigurációs fájl nem található: ...` + másolási útmutató
+- `ls src/nexora` → a csomagváz mappák és fájlok megvannak
+
+Tanulság:
+- A modulszintű import miatt a `typing` hiba a `--version`-t is elrontotta.
+- A példa config a repóban van, a valódi `config.yaml` csak helyben marad.
+
+Állapot: W1S2 kész, W1S3 következik.
