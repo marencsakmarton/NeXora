@@ -70,34 +70,91 @@ Részletek: `docs/02_ROADMAP.md` → W1S3.
 Minden munkamenet végén másolható sablon:
 
 ```markdown
-## Munkamenet-napló
+### Munkamenet W?S? – ÉÉÉÉ-HH-NN (időtartam: __ perc)
+- Elvégzett feladatok:
+- Módosított / létrehozott fájlok:
+- Újonnan megtanult fogalmak:
+- Hibák és megoldásuk:
+- Tesztek eredménye (`pytest -q`):
+- Aktuális projektállapot:
+- Következő munkamenet pontos feladata:
+  
+```
 
-### W1S2 – Konfiguráció és az első Python modul (2026-12-16)
+```markdown
+### Munkamenet W1S1 – 2026-12-15 (időtartam: 90 perc)
+- Elvégzett feladatok:
+	  venv létrehozása
+	  függőségek telepítése
+	  Git repo inicializálása (main ág)
+	  Github repo létrehozása
+	  első commit és push
+- Módosított / létrehozott fájlok:
+	  .gitignore (2 új sor)
+	  .git/.
+	  .venv/ (nem kerül a repóba)
+	  docs/03_TASKS.md
+	  docs/10_PROGRESS.md
+- Újonnan megtanult fogalmak:
+	  virtuális környezet (venv)
+	  git init
+	  git add
+	  staging area
+	  .gitignore
+	  main ág
+	  remote
+	  push
+- Hibák és megoldásuk:
+	pip install ERRNO2 - rossz mappából futtatva;
+		megoldás: .venv/Scripts/pip.exe
+	git init master ágat csinált
+		megoldás: git branch -m main
+- Tesztek eredménye (`pytest -q`):
+	  "no tests ran"
+- Aktuális projektállapot:
+	  0.1.0
+- Következő munkamenet pontos feladata:
+	  W1S2 - config betöltés
+	  csomagváz
+	  python -m nexora CLI
+```
 
-Elkészült:
-- PyYAML felvéve a függőségek közé (`requirements.txt`, `pyproject.toml`)
-- `config/config.example.yaml` példa fájl a repóban (T-16)
-- `config/config.yaml` létrehozva helyben a példából (gitignore védi, nem kerül a repóba)
-- `src/nexora/__init__.py`: `__version__ = "0.1.0"`
-- `src/nexora/config.py`: `ConfigError`, `DEFAULT_CONFIG_PATH`, `load_config(path=None)`, `yaml.safe_load`, validáció
-- `src/nexora/__main__.py`: CLI belépési pont, `--version`, `--config`, magyar hibaüzenet `ConfigError` esetén, `return 1`
-- `src/nexora/` csomagváz mappák: alerts, diagnostics, discovery, monitoring, reports, storage, topology, web
-
-Hibák és megoldások:
-- `No module named nexora.__main__; 'nexora' is a package and cannot be directly executed`
-  → hiányzó `src/nexora/__main__.py` pótolva.
-- `ImportError: cannot import name 'any' from 'typing'` a `config.py` 4. sorában
-  → `from typing import any` javítva `from typing import Any`-ra.
-
-Ellenőrzés:
-- `python -m nexora --version` → `NeXora 0.1.0`
-- `python -m nexora --help` → usage: nexora [-h] [--version] [--config FÁJL]
-- `python -m nexora` → `NeXora 0.1.0 - konfiguráció betöltve: config/config.yaml`
-- `python -m nexora --config config/nincs_ilyen.yaml` → `Hiba: A konfigurációs fájl nem található: ...` + másolási útmutató
-- `ls src/nexora` → a csomagváz mappák és fájlok megvannak
-
-Tanulság:
-- A modulszintű import miatt a `typing` hiba a `--version`-t is elrontotta.
-- A példa config a repóban van, a valódi `config.yaml` csak helyben marad.
-
-Állapot: W1S2 kész, W1S3 következik.
+```markdown
+### Munkamenet W?S? – ÉÉÉÉ-HH-NN (időtartam: __ perc)
+- Elvégzett feladatok:
+	  PyYAML felvétele
+	  config/config.yaml létrehozva helyben a példából
+	  src/nexora/__init__.py (__version__ = "0.1.0")
+	  config.py (ConfigError, DEFAULT_CONFIG_PATH, load_config, validáció)
+	  __main__.py (CLI: --version, --config, magyar hiba CongigError esetén)
+	  src/nexora/ csomagvázak, mappák
+- Módosított / létrehozott fájlok:
+	  src/nexora/__init__.py
+	  src/nexora/config.py
+	  src/nexora/__main__.py
+	  docs/03_TASKS.md
+	  docs/10_PROGRESS.md
+	  config/config.yaml (helyi, gitignore védi)
+- Újonnan megtanult fogalmak:
+	  YAML betöltés (yaml.safe_load)
+	  argparse opciók
+	  python -m
+	  belépési pont (__main__.py)
+	  saját kivétel (ConfigError)
+	  modulszintű import
+- Hibák és megoldásuk:
+	  No module named nexora.__main__
+		  megoldás: __main__.py pótolva
+		ImportError: cannot import name 'any' from 'typing'
+			megoldás: from typing import any javítva from typing import Any-ra
+		git commit után >
+			megoldás: idézőjel nem volt bezárva
+- Tesztek eredménye (`pytest -q`):
+	  Nincs még teszt.
+- Aktuális projektállapot:
+	  0.1.0 - W1S2 kész W1S2 következik
+- Következő munkamenet pontos feladata:
+	W1S3 - ping prototípus.
+	EOF
+	git add docs/10_PROGRESS.md  
+```
