@@ -120,13 +120,13 @@ Minden munkamenet végén másolható sablon:
 ```
 
 ```markdown
-### Munkamenet W?S? – ÉÉÉÉ-HH-NN (időtartam: __ perc)
+### Munkamenet W1S2 – 2026-12-16 (időtartam: 180 perc)
 - Elvégzett feladatok:
 	  PyYAML felvétele
 	  config/config.yaml létrehozva helyben a példából
 	  src/nexora/__init__.py (__version__ = "0.1.0")
 	  config.py (ConfigError, DEFAULT_CONFIG_PATH, load_config, validáció)
-	  __main__.py (CLI: --version, --config, magyar hiba CongigError esetén)
+	  __main__.py (CLI: --version, --config, magyar hiba ConfigError esetén)
 	  src/nexora/ csomagvázak, mappák
 - Módosított / létrehozott fájlok:
 	  src/nexora/__init__.py
@@ -152,9 +152,7 @@ Minden munkamenet végén másolható sablon:
 - Tesztek eredménye (`pytest -q`):
 	  Nincs még teszt.
 - Aktuális projektállapot:
-	  0.1.0 - W1S2 kész W1S2 következik
+	  0.1.0 - W1S2 kész W1S3 következik
 - Következő munkamenet pontos feladata:
 	W1S3 - ping prototípus.
-	EOF
-	git add docs/10_PROGRESS.md  
 ```
