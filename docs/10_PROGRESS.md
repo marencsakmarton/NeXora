@@ -41,7 +41,7 @@
 
 ## Hátralévő feladatok (összefoglaló)
 
-- 1. hét: W1S3 → M1 (M1 teljesítve)
+- 1. hét: kész (M1 teljesítve)
 - 2. hét: W2S1, W2S2, W2S3 → M2
 - 3. hét: W3S1, W3S2, W3S3 → M3
 - 4. hét: W4S1, W4S2, W4S3 → M4
@@ -55,7 +55,7 @@ Részletek: `docs/02_ROADMAP.md`, `docs/03_TASKS.md`.
 
 ## Következő munkamenet pontos feladata
 
-**W2S1– Címek, alhálózatok, konifuráció-validáció(45 perc)**
+**W2S1 – Címek, alhálózatok, konfiguráció-validáció (45 perc)**
 
 1. Olvasd el a `docs/11_NETWORK_TESTING.md` 1. szakaszát a tesztlabról.
 2. `src/nexora/network.py`: `load_allowed_networks(config)` – CIDR lista → `IPv4Network` objektumok; elutasítja a nem privát tartományt, hacsak nincs engedélyezve; hiba, ha  a tartomány > 254 cím.
@@ -70,7 +70,7 @@ Részletek: `docs/02_ROADMAP.md` → W2S1.
 Minden munkamenet végén másolható sablon:
 
 ```markdown
-### Munkamenet W?S? – ÉÉÉÉ-HH-NN (időtartam: __ perc)
+### Munkamenet W?S? – ÉÉÉÉ-HH-NN (időtartam: 60 perc)
 - Elvégzett feladatok:
 - Módosított / létrehozott fájlok:
 - Újonnan megtanult fogalmak:
@@ -158,7 +158,7 @@ Minden munkamenet végén másolható sablon:
 ```
 
 ```markdown
-### Munkamenet W1S3 – 2026-12-17 (időtartam: __ perc)
+### Munkamenet W1S3 – 2026-12-17 (időtartam: 180 perc)
 - Elvégzett feladatok:
 	  src/nexora/diagnostics/__init__.py létrehozva
 	  src/nexora/diagnostics/ping.py (PingResult, ping_host, platformfüggő paraméterek)
