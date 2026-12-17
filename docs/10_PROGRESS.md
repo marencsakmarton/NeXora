@@ -4,15 +4,15 @@
 
 ## Aktuális állapot
 
-| Mező | Érték |
-|---|---|
-| Dátum | 2026-12-16 |
-| Verzió | 0.1.0 (előkészítés + W1S1–W1S2) |
-| Aktuális hét | 1. hét – Projektindítás és fejlesztői környezet |
-| Aktuális mérföldkő | M1 – Repo + környezet + első ping prototípus (folyamatban) |
-| Következő munkamenet | **W1S3** – Első ping prototípus és hálózati alapok |
-| Tesztek állapota | Nincs még teszt (a pytest beállítva, tesztfájl még nincs) |
-| Blokkoló hibák | Nincs |
+| Mező                 | Érték                                                     |
+| -------------------- | --------------------------------------------------------- |
+| Dátum                | 2026-12-17                                                |
+| Verzió               | 0.1.0 (előkészítés + W1S1–W1S3)                           |
+| Aktuális hét         | 1. hét – Projektindítás és fejlesztői környezet           |
+| Aktuális mérföldkő   | M1 – Repo + környezet + első ping prototípus (kész)       |
+| Következő munkamenet | **W2S1** – Címek, alhálózatok, konfiguráció-validáció     |
+| Tesztek állapota     | Nincs még teszt (a pytest beállítva, tesztfájl még nincs) |
+| Blokkoló hibák       | Nincs                                                     |
 
 ## Elvégzett feladatok
 - [x] Megvalósíthatósági elemzés és technológiai döntések (`docs/00_FEASIBILITY_AND_TECH_STACK.md`)
@@ -34,14 +34,14 @@
 - [x] Mappastruktúra létrehozva
 - [x] W1S1 – Fejlesztői környezet, venv, Git repo és első push (2026-12-15)
 - [x] W1S2 – Config betöltés, csomagváz, `python -m nexora` CLI (2026-12-16)
-
+- [x] W1S3 – Ping prototípus (`diagnostics/ping.py`) (2026-12-17)
 ## Folyamatban lévő feladatok
 
-- Nincs. (A következő lépés a W1S3 munkamenet.)
+- Nincs. (A következő lépés a W2S1 munkamenet.)
 
 ## Hátralévő feladatok (összefoglaló)
 
-- 1. hét: W1S3 → M1
+- 1. hét: W1S3 → M1 (M1 teljesítve)
 - 2. hét: W2S1, W2S2, W2S3 → M2
 - 3. hét: W3S1, W3S2, W3S3 → M3
 - 4. hét: W4S1, W4S2, W4S3 → M4
@@ -55,16 +55,16 @@ Részletek: `docs/02_ROADMAP.md`, `docs/03_TASKS.md`.
 
 ## Következő munkamenet pontos feladata
 
-**W1S3 – Első ping prototípus és hálózati alapok (45 perc)**
+**W2S1– Első ping prototípus és hálózati alapok (45 perc)**
 
-1. Kézzel: `ping -c 1 -W 1 127.0.0.1` és `ping -c 1 -W 1 1.1.1.1` – a kimenet megfigyelése.
-2. `src/nexora/diagnostics/__init__.py`.
-3. `src/nexora/diagnostics/ping.py`: `PingResult` dataclass (`target`, `success`, `rtt_ms`, `packet_loss_pct`, `error`) és `ping_host(target, count, timeout)` függvény; platformfüggő paraméterek (Linux `-c`, `-W`; Windows `-n`, `-w`).
-4. `python -m nexora ping <cím>` alparancs bekötése a `src/nexora/__main__.py`-ba.
-5. Ellenőrzés: `127.0.0.1` → online és RTT; `192.0.2.1` → `success=False`, hibaüzenet, a program nem áll le.
+1. Olvasd el a `docs/11_NETWORK_TESTING.md` 1. szakaszát a tesztlabról.
+2. `src/nexora/network.py`: `load_allowed_networks(config)` – CIDR lista → `IPv4Network` objektumok; elutasítja a nem privát tartományt, hacsak nincs engedélyezve; hiba, ha  a tartomány > 254 cím.
+3. `scripts/local_net.sh` (segédscript): megmutatja a géped IP-jét és alhálózatát (`ip -4 addr`, `ip route`).
+4. Írd be a saját alhálózatodat a `config/config.yaml`-ba
+5. Ellenőrzés:  érvénytelen CIDR (`192.168.1.0/33`), túl nagy tartomány (`10.0.0.0/8`), publikus cím (`8.8.8.0/24`) → mindegyik elutasítva, magyarázattal.
 
-Elfogadási kritérium: a `ping_host` mindkét esetben gyorsan (≤ 3 s) visszatér értelmes eredménnyel; a kód a `docs/08_DEVELOPMENT_GUIDE.md` stílusát követi.
-Részletek: `docs/02_ROADMAP.md` → W1S3.
+Elfogadási kritérium: csak privát, legfeljebb /24 tartomány engedélyezett alapértelmezés szerint; hibás bemenet érthető hibaüzenetet ad.
+Részletek: `docs/02_ROADMAP.md` → W2S1.
 
 ## Munkamenet-napló
 Minden munkamenet végén másolható sablon:
@@ -155,4 +155,34 @@ Minden munkamenet végén másolható sablon:
 	  0.1.0 - W1S2 kész W1S3 következik
 - Következő munkamenet pontos feladata:
 	W1S3 - ping prototípus.
+```
+
+```markdown
+### Munkamenet W1S3 – 2026-12-17 (időtartam: __ perc)
+- Elvégzett feladatok:
+	  src/nexora/diagnostics/__init__.py létrehozva
+	  src/nexora/diagnostics/ping.py (PingResult, ping_host, platformfüggő paraméterek)
+	  ping alparancs a src/nexora/__main__.py-ban (target, --count, --timeout)
+	  ping próba 127.0.0.1-re sikeres
+- Módosított / létrehozott fájlok:
+	  src/nexora/diagnostics/__init__.py
+	  src/nexora/diagnostics/ping.py
+	  src/nexora/__main__.py
+	  docs/03_TASKS.md
+	  docs/10_PROGRESS.md
+- Újonnan megtanult fogalmak:
+	  ICMP ping, RTT, csomagvesztés
+	  subprocess.run
+	  dataclass
+	  reguláris kifejezés a ping kimenetére
+	  platformfüggő kapcsolók (Linux -c/-W, Windows -n/-w)
+- Hibák és megoldásuk:
+	  TypeError: PingResult.__init__() got an unexpected keyword argument 'target'
+		  megoldás: a target mező pótolva a PingResult dataclassbe
+- Tesztek eredménye (`pytest -q`):
+	  Nincs még teszt.
+- Aktuális projektállapot:
+	  0.1.0 - W1S3 kész, M1 teljesítve, W2S1 következik
+- Következő munkamenet pontos feladata:
+	  W2S1 - CIDR validáció, src/nexora/network.py, scripts/local_net.sh, config/config.yaml
 ```

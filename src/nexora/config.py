@@ -1,4 +1,4 @@
-"""YAML konfuguráció betöltése és alap ellenőrzése."""
+"""YAML konfiguráció betöltése és alap ellenőrzése."""
 
 from pathlib import Path
 from typing import Any
@@ -20,13 +20,13 @@ REQUIRED_SECTIONS = (
 )
 
 class ConfigError(Exception):
-    """A konfiguráció hiányzik hibás, vagy hiányos."""
+    """A konfiguráció hiányzik, hibás vagy hiányos."""
 
 def load_config(path: str | Path | None = None) -> dict[str, Any]:
     """Betölti és ellenőrzi a YAML konfigurációt.
     
     Visszaad: a konfiguráció tartalma szótárként.
-    Hibánál ConfigErro-t dob, érthető magyar üzenettel.
+    Hibánál ConfigError-t dob, érthető magyar üzenettel.
     """
 
     config_path = Path(path) if path is not None else DEFAULT_CONFIG_PATH
