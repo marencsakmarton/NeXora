@@ -35,6 +35,7 @@
 - [x] W1S1 – Fejlesztői környezet, venv, Git repo és első push (2026-12-15)
 - [x] W1S2 – Config betöltés, csomagváz, `python -m nexora` CLI (2026-12-16)
 - [x] W1S3 – Ping prototípus (`diagnostics/ping.py`) (2026-12-17)
+
 ## Folyamatban lévő feladatok
 
 - Nincs. (A következő lépés a W2S1 munkamenet.)
@@ -70,7 +71,7 @@ Részletek: `docs/02_ROADMAP.md` → W2S1.
 Minden munkamenet végén másolható sablon:
 
 ```markdown
-### Munkamenet W?S? – ÉÉÉÉ-HH-NN (időtartam: 60 perc)
+### Munkamenet W?S? – ÉÉÉÉ-HH-NN (időtartam: __ perc)
 - Elvégzett feladatok:
 - Módosított / létrehozott fájlok:
 - Újonnan megtanult fogalmak:
