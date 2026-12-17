@@ -70,7 +70,7 @@ def ping_host(
             success=False,
             error=f"Nincs válasz időben: {target}",
         )
-    except OSerror as exc:
+    except OSError as exc:
         return PingResult(
             target=target,
             success=False,
@@ -84,7 +84,7 @@ def ping_host(
 
     if success:
         return PingResult(
-            target=str,
+            target=target,
             success=True,
             rtt_ms=rtt,
             packet_loss_pct=loss if loss is not None else 0.0,

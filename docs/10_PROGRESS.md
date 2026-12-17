@@ -55,7 +55,7 @@ Részletek: `docs/02_ROADMAP.md`, `docs/03_TASKS.md`.
 
 ## Következő munkamenet pontos feladata
 
-**W2S1– Első ping prototípus és hálózati alapok (45 perc)**
+**W2S1– Címek, alhálózatok, konifuráció-validáció(45 perc)**
 
 1. Olvasd el a `docs/11_NETWORK_TESTING.md` 1. szakaszát a tesztlabról.
 2. `src/nexora/network.py`: `load_allowed_networks(config)` – CIDR lista → `IPv4Network` objektumok; elutasítja a nem privát tartományt, hacsak nincs engedélyezve; hiba, ha  a tartomány > 254 cím.
