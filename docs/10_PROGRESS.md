@@ -7,10 +7,10 @@
 | Mező                 | Érték                                                     |
 | -------------------- | --------------------------------------------------------- |
 | Dátum                | 2026-12-23                                                |
-| Verzió               | 0.1.0 (előkészítés + W1S1–W1S3 + W2S1-W2S2)               |
+| Verzió               | 0.1.0 (előkészítés + W1S1–W1S3 + W2S1-W2S3)               |
 | Aktuális hét         | 2. hét – Hálózati eszközök felderítése                    |
-| Aktuális mérföldkő   | M1 – Repo + környezet + első ping prototípus (kész)       |
-| Következő munkamenet | **W2S3** – ARP, hostnév és eszközmodell                   |
+| Aktuális mérföldkő   | M2 – Működő eszközfelderítés (kész)                       |
+| Következő munkamenet | **W3S1** – Ping véglegesítése                             |
 | Tesztek állapota     | Nincs még teszt (a pytest beállítva, tesztfájl még nincs) |
 | Blokkoló hibák       | Nincs                                                     |
 
@@ -37,14 +37,15 @@
 - [x] W1S3 – Ping prototípus (`diagnostics/ping.py`) (2026-12-17)
 - [x] W2S1 – Címek, alhálózatok, konfiguráció-validáció (2026-12-20)
 - [x] W2S2 – Ping sweep felderítés (2026-12-23)
-## Folyamatban lévő feladatok
+- [x] W2S3 – ARP, hosztnév, `Device` modell, JSON lista (2026-12-23)
+ ## Folyamatban lévő feladatok
 
-- Nincs. (A következő lépés a W2S3 munkamenet.)
+- Nincs. (A következő lépés a W3S1 munkamenet.)
 
 ## Hátralévő feladatok (összefoglaló)
 
 - 1. hét: kész (M1 teljesítve)
-- 2. hét: W2S3 → M2
+- 2. hét: kész (M2 teljesítve)
 - 3. hét: W3S1, W3S2, W3S3 → M3
 - 4. hét: W4S1, W4S2, W4S3 → M4
 - 5. hét: W5S1, W5S2, W5S3 → M5
@@ -57,16 +58,14 @@ Részletek: `docs/02_ROADMAP.md`, `docs/03_TASKS.md`.
 
 ## Következő munkamenet pontos feladata
 
-**W2S3 – ARP, hostnév és eszközmodell (60 perc)**
+**W3S1 – Ping véglegesítése (45 perc)**
 
-1. `src/nexora/discovery/arp.py`: `read_arp_table()` → `{ip: mac}` (Linux `ip neigh`, Windows `arp -a`).
-2. `src/nexora/discovery/hostname.py`: `resolve_hostname(ip)` → hostnév vagy `None`, rövid timeouttal.
-3. `src/nexora/models.py`: `Device` dataclass (`ip`, `mac`, `hostname`, `status`, `device_type`, `is_known`, `first_seen`, `last_seen`; az ismeretlen mezők `None`-ok).
-4. A `discover` parancs JSON-t ír ki (`--json`), minden eszközre a fenti adatokkal.
-5. A ping sweep után kb. 0,5 s várakozás, hogy az ARP tábla feltöltődjön.
+1. `src/nexora/diagnostics/ping.py`: loss %, RTT statisztika, timeout kezelése.
+2. 0% és 100% loss eset helyes eredmény.
+3. Nincs kezeletlen kivétel.
 
-Elfogadási kritérium: minden eszköz `Device` objektumként jelenik meg; az ismeretlen adat `None`, nem kitalált érték.
-Részletek: `docs/02_ROADMAP.md` → W2S3.
+Elfogadási kritérium: 0% és 100% loss eset helyes, nincs kezeletlen kivétel.
+Részletek: `docs/02_ROADMAP.md` → W3S1.
 
 ## Munkamenet-napló
 Minden munkamenet végén másolható sablon:
@@ -254,4 +253,35 @@ Minden munkamenet végén másolható sablon:
 	  0.1.0 - W2S2 kész, W2S3 következik
 - Következő munkamenet pontos feladata:
 	  W2S3 - ARP, hostnév, Device modell, JSON lista
+```
+
+```markdown
+### Munkamenet W2S3 – 2026-12-23 (időtartam: 80 perc)
+- Elvégzett feladatok:
+  src/nexora/discovery/arp.py (read_arp_table: Linux ip neigh, Windows arp -a; {ip: mac})
+  src/nexora/discovery/hostname.py (resolve_hostname: hostnév vagy None, rövid timeout)
+  src/nexora/models.py (Device dataclass: ip, mac, hostname, status, device_type, is_known, first_seen, last_seen)
+  src/nexora/__main__.py (discover --json: Device lista JSON-ban; 0,5 s várakozás a ping sweep után)
+- Módosított / létrehozott fájlok:
+  src/nexora/discovery/arp.py
+  src/nexora/discovery/hostname.py
+  src/nexora/models.py
+  src/nexora/__main__.py
+  docs/03_TASKS.md
+  docs/10_PROGRESS.md
+- Újonnan megtanult fogalmak:
+  ARP tábla olvasása platformfüggően
+  névfeloldás (socket.gethostbyaddr) és timeout
+  dataclass mezők None-nal (ismeretlen adat jelölése)
+  JSON kimenet időpontokkal (isoformat)
+- Hibák és megoldásuk:
+  SyntaxError a discover blokkban (régi sorok bent maradtak; behúzás javítva)
+  discover ág nem futott le (if args.command 8 szóközzel volt, kijjebb hozva)
+  saját IP mac-je null (ARP tábla nem tartalmazza a helyi gépet – elvárt)
+- Tesztek eredménye (pytest -q):
+  Nincs még teszt.
+- Aktuális projektállapot:
+  0.1.0 - W2S3 kész, M2 teljesítve, W3S1 következik
+- Következő munkamenet pontos feladata:
+  W3S1 - Ping véglegesítése
 ```
