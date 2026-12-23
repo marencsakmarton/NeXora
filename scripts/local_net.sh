@@ -8,7 +8,7 @@ echo "===  IPv4 Címek ==="
 ip -4 addr show | grep -w inet || true
 
 echo
-echo "=== Alampértelmezett útvonal (gateway) ==="
+echo "=== Alapértelmezett útvonal (gateway) ==="
 ip route | grep default || true
 
 echo

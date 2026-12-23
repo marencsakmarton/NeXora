@@ -6,11 +6,11 @@
 
 | Mező                 | Érték                                                     |
 | -------------------- | --------------------------------------------------------- |
-| Dátum                | 2026-12-20                                                |
-| Verzió               | 0.1.0 (előkészítés + W1S1–W1S3 + W2S1)                    |
+| Dátum                | 2026-12-23                                                |
+| Verzió               | 0.1.0 (előkészítés + W1S1–W1S3 + W2S1-W2S2)               |
 | Aktuális hét         | 2. hét – Hálózati eszközök felderítése                    |
 | Aktuális mérföldkő   | M1 – Repo + környezet + első ping prototípus (kész)       |
-| Következő munkamenet | **W2S2** – Ping sweep felderítés                          |
+| Következő munkamenet | **W2S3** – ARP, hostnév és eszközmodell                   |
 | Tesztek állapota     | Nincs még teszt (a pytest beállítva, tesztfájl még nincs) |
 | Blokkoló hibák       | Nincs                                                     |
 
@@ -36,15 +36,15 @@
 - [x] W1S2 – Config betöltés, csomagváz, `python -m nexora` CLI (2026-12-16)
 - [x] W1S3 – Ping prototípus (`diagnostics/ping.py`) (2026-12-17)
 - [x] W2S1 – Címek, alhálózatok, konfiguráció-validáció (2026-12-20)
-
+- [x] W2S2 – Ping sweep felderítés (2026-12-23)
 ## Folyamatban lévő feladatok
 
-- Nincs. (A következő lépés a W2S2 munkamenet.)
+- Nincs. (A következő lépés a W2S3 munkamenet.)
 
 ## Hátralévő feladatok (összefoglaló)
 
 - 1. hét: kész (M1 teljesítve)
-- 2. hét: W2S2, W2S3 → M2
+- 2. hét: W2S3 → M2
 - 3. hét: W3S1, W3S2, W3S3 → M3
 - 4. hét: W4S1, W4S2, W4S3 → M4
 - 5. hét: W5S1, W5S2, W5S3 → M5
@@ -57,16 +57,16 @@ Részletek: `docs/02_ROADMAP.md`, `docs/03_TASKS.md`.
 
 ## Következő munkamenet pontos feladata
 
-**W2S2 – Ping sweep felderítés (60 perc)**
+**W2S3 – ARP, hostnév és eszközmodell (60 perc)**
 
-1. Olvasd el a `docs/04_REQUIREMENTS.md` SEC-03 követelményét (korlát a vizsgálandó címekre).
-2. `src/nexora/discovery/__init__.py` és `src/nexora/discovery/scanner.py`: `ping_sweep(network, workers=32)` → a válaszoló IP-k listája.
-3. Minden IP-re a meglévő `ping_host` fusson (1 csomag, 1 s timeout), párhuzamosan, `ThreadPoolExecutor`-ral.
-4. `python -m nexora discover` alparancs: listázza a talált IP-ket és a futás idejét.
-5. Ellenőrzés: legalább a saját gép (`192.168.10.101`) és a gateway (`192.168.10.1`) jelenjen meg; egy /24 kb. 10–30 s alatt fusson le.
+1. `src/nexora/discovery/arp.py`: `read_arp_table()` → `{ip: mac}` (Linux `ip neigh`, Windows `arp -a`).
+2. `src/nexora/discovery/hostname.py`: `resolve_hostname(ip)` → hostnév vagy `None`, rövid timeouttal.
+3. `src/nexora/models.py`: `Device` dataclass (`ip`, `mac`, `hostname`, `status`, `device_type`, `is_known`, `first_seen`, `last_seen`; az ismeretlen mezők `None`-ok).
+4. A `discover` parancs JSON-t ír ki (`--json`), minden eszközre a fenti adatokkal.
+5. A ping sweep után kb. 0,5 s várakozás, hogy az ARP tábla feltöltődjön.
 
-Elfogadási kritérium: a sweep akkor is lefut, ha egy cím nem válaszol, és nem vizsgál a konfigurált korlátnál több címet.
-Részletek: `docs/02_ROADMAP.md` → W2S2.
+Elfogadási kritérium: minden eszköz `Device` objektumként jelenik meg; az ismeretlen adat `None`, nem kitalált érték.
+Részletek: `docs/02_ROADMAP.md` → W2S3.
 
 ## Munkamenet-napló
 Minden munkamenet végén másolható sablon:
@@ -216,3 +216,42 @@ Minden munkamenet végén másolható sablon:
 	  0.1.0 - W2S1 kész, W2S2 következik
 - Következő munkamenet pontos feladata:
 	  W2S2 - ping sweep, src/nexora/discovery/scanner.py, discover alparancs
+
+```
+
+```markdown
+### Munkamenet W2S2 – 2026-12-23 (időtartam: 55 perc)
+- Elvégzett feladatok:
+	  scripts/local_net.sh elírás javítva (Alapértelmezett)
+	  src/nexora/discovery/__init__.py létrehozva
+		  src/nexora/discovery/scanner.py (ping_sweep, ThreadPoolExecutor, rendezett találati lista)
+	  discover alparancs a src/nexora/__main__.py-ban (címek száma, találatok, futásidő)
+	  ping sweep próba: 192.168.10.0/24 -> 3 élő cím, kb. 8 s
+- Módosított / létrehozott fájlok:
+	  src/nexora/discovery/__init__.py
+	  src/nexora/discovery/scanner.py
+	  src/nexora/__main__.py
+	  scripts/local_net.sh
+	  docs/03_TASKS.md
+	  docs/10_PROGRESS.md
+- Újonnan megtanult fogalmak:
+	  szál (thread) és szálcsoport (ThreadPoolExecutor)
+	  Future objektum, submit, result
+	  concurrent.futures, with blokk
+	  időmérés time.perf_counter
+	  argparse alparancs hozzáadása (add_parser)
+- Hibák és megoldásuk:
+	  result == success: a mező helyes neve result.success
+	  list.append: saját lista kellett (alive = [])
+	  ModuleNotFoundError: nexora -> venv nem volt aktiválva
+	  time.prf_counter elírás -> time.perf_counter
+	  discover hiányzó alparancs, subparsers.add -> subparsers.add_parser
+	  {elapsed:1f} -> {elapsed:.1f}
+	  első /24-es futásnál csak a router jelent meg; a következő futásnál mind a 3 cím
+- Tesztek eredménye (pytest -q):
+	  Nincs még teszt.
+- Aktuális projektállapot:
+	  0.1.0 - W2S2 kész, W2S3 következik
+- Következő munkamenet pontos feladata:
+	  W2S3 - ARP, hostnév, Device modell, JSON lista
+```

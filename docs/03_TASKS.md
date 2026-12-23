@@ -9,7 +9,7 @@ A részletes feladatleírások (11 ponttal) a `docs/02_ROADMAP.md`-ban vannak.
 | Kategória                           | Darab | Kész | Folyamatban | Todo |
 | ----------------------------------- | ----- | ---- | ----------- | ---- |
 | Előkészítés / dokumentáció          | 18    | 18   | 0           | 0    |
-| Fejlesztési feladatok (W1S1 – W8S3) | 24    | 4    | 0           | 20   |
+| Fejlesztési feladatok (W1S1 – W8S3) | 24    | 5    | 0           | 19   |
 
 > Frissítés minden munkamenet után! Az aktuális állapot részletesen: `docs/10_PROGRESS.md`.
 
@@ -57,7 +57,7 @@ A részletes feladatleírások (11 ponttal) a `docs/02_ROADMAP.md`-ban vannak.
 | ID   | Feladat                                        | Prio | Idő     | Elfogadási kritérium                                   | Státusz |
 | ---- | ---------------------------------------------- | ---- | ------- | ------------------------------------------------------ | ------- |
 | W2S1 | CIDR validáció, vizsgálandó címek, méretkorlát | P0   | 45 perc | Csak privát, max /24 tartomány engedélyezett           | [x]     |
-| W2S2 | Ping sweep párhuzamos felderítés               | P0   | 60 perc | /24 alatt 10–30 s, élő IP-k listázva                   | [ ]     |
+| W2S2 | Ping sweep párhuzamos felderítés               | P0   | 60 perc | /24 alatt 10–30 s, élő IP-k listázva                   | [x]     |
 | W2S3 | ARP, hostnév, `Device` modell, JSON lista      | P0   | 60 perc | MAC/hostnév kitöltött vagy `null`, nincs kitalált adat | [ ]     |
 
 **M2:** Működő eszközfelderítés. Státusz: [ ]
