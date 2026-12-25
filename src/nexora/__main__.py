@@ -1,21 +1,21 @@
 """NeXora parancssori belépési pont (python -m nexora)."""
 
 import argparse
+import json
 import sys
 import time
-import json
 
 from nexora import __version__
 from nexora.config import DEFAULT_CONFIG_PATH, ConfigError, load_config
 from nexora.diagnostics.ping import ping_host
-from nexora.discovery.scanner import ping_sweep
-from nexora.network import load_allowed_networks
 from nexora.discovery.arp import read_arp_table
 from nexora.discovery.hostname import resolve_hostname
+from nexora.discovery.scanner import ping_sweep
 from nexora.models import Device
+from nexora.network import load_allowed_networks
+
 
 def build_parser() -> argparse.ArgumentParser:
-
     parser = argparse.ArgumentParser(
         prog="nexora",
         description="NeXora - hálózati monitorozó és diagnosztikai rendszer",
@@ -38,17 +38,19 @@ def build_parser() -> argparse.ArgumentParser:
     ping_parser.add_argument(
         "--count",
         type=int,
-        default=1,
-        help="küldött csomagok száma (alapértelmezés: 1)",
+        default=None,
+        help="küldött csomagok száma (alapértelmezés: a config ping.count)",
     )
     ping_parser.add_argument(
         "--timeout",
         type=int,
-        default=1,
-        help="várakozási idő másodpercben csomagonként (alapértelmezés: 1)",
+        default=None,
+        help="várakozási idő másodpercben csomagonként (alapértelmezés: a config ping.timeout_sec)",
     )
 
-    discover_parser = subparsers.add_parser("discover", help="hálózatfelderítés ping sweep-pel")
+    discover_parser = subparsers.add_parser(
+        "discover", help="hálózatfelderítés ping sweep-pel"
+    )
     discover_parser.add_argument(
         "--json",
         action="store_true",
@@ -57,27 +59,38 @@ def build_parser() -> argparse.ArgumentParser:
 
     return parser
 
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-
-    if args.command == "ping":
-        result = ping_host(args.target, count=args.count, timeout=args.timeout)
-        if result.success:
-            rtt = f"{result.rtt_ms:.2f}" if result.rtt_ms is not None else "?"
-            print(
-                f"{result.target} online - RTT: {rtt} ms, "
-                f"veszteség: {result.packet_loss_pct:.0f}%"
-            )
-            return 0
-        print(f"Hiba: {result.error or 'nincs válasz'}", file=sys.stderr)
-        return 1
 
     try:
         config = load_config(args.config)
     except ConfigError as exc:
         print(f"Hiba: {exc}", file=sys.stderr)
         return 1
+
+    if args.command == "ping":
+        ping_cfg = config.get("ping", {})
+        count = args.count if args.count is not None else int(ping_cfg.get("count", 1))
+        timeout = (
+            args.timeout
+            if args.timeout is not None
+            else int(ping_cfg.get("timeout_sec", 1))
+        )
+        result = ping_host(args.target, count=count, timeout=timeout)
+        if not result.success:
+            print(f"Hiba: {result.error or 'nincs válasz'}", file=sys.stderr)
+            return 1
+
+        rtt_min = f"{result.rtt_min_ms:.2f}" if result.rtt_min_ms is not None else "?"
+        rtt_avg = f"{result.rtt_avg_ms:.2f}" if result.rtt_avg_ms is not None else "?"
+        rtt_max = f"{result.rtt_max_ms:.2f}" if result.rtt_max_ms is not None else "?"
+        print(f"{result.target}: {result.status}")
+        print(f"  Csomagok: {result.sent} küldve, {result.received} fogadva")
+        print(f"  Veszteség: {result.packet_loss_pct:.0f}%")
+        print(f"  RTT: min {rtt_min} ms, átlag {rtt_avg} ms, max {rtt_max} ms")
+        return 0
 
     if args.command == "discover":
         try:
@@ -123,7 +136,6 @@ def main(argv: list[str] | None = None) -> int:
                 default=lambda o: o.isoformat() if hasattr(o, "isoformat") else str(o),
             ))
         return 0
-    
 
     version = config["app"].get("version", __version__)
     print(f"NeXora {version} - konfiguráció betöltve: {args.config}")
@@ -132,4 +144,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-    

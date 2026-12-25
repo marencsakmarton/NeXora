@@ -67,4 +67,11 @@ def load_config(path: str | Path | None = None) -> dict[str, Any]:
                 f"A(z) '{name}' szakasz nem kulcs-érték szerkezetű: {config_path}"
             )
 
+    ping_cfg = data["ping"]
+    for key in ("count", "timeout_sec"):
+        value = ping_cfg.get(key)
+        if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
+            raise ConfigError(
+                f"A(z) 'ping.{key}' értéke pozitív egész szám kell legyen: {config_path}"
+            )
     return data

@@ -17,6 +17,18 @@ class PingResult:
     rtt_ms: float | None = None
     packet_loss_pct: float = 100.0
     error: str | None = None
+    sent: int = 0
+    received: int = 0
+    rtt_min_ms: float | None = None
+    rtt_avg_ms: float | None = None
+    rtt_max_ms: float | None = None
+    status: str = "unknown"
+
+def _parse_counts(output: str) -> tuple[int, int]:
+    match = re.search(r"(\d+) packets transmitted, (\d+) received", output)
+    if match is None:
+        return (0, 0)
+    return int(match.group(1)), int(match.group(2))
 
 def _build_command(target: str, count: int, timeout: int) -> list[str]:
     """Összeállítja a ping parancsot a rendszernek megfelelően."""
@@ -32,6 +44,12 @@ def _parse_rtt(output: str) -> float | None:
         return None
     return float(match.group(1))
 
+def _parse_rtt_stats(output: str) -> tuple[float | None, float | None, float | None]:
+    """Kiolvassa a min/avg/max RTT értéket miliszekundumban."""
+    match = re.search(r"min/avg/max(?:/mdev)?\s*=\s*([\d.]+)/([\d.]+)/([\d.]+)", output)
+    if match is None:
+        return (None, None, None)
+    return float(match.group(1)), float(match.group(2)), float(match.group(3))
 
 def _parse_loss(output: str) -> float | None:
     """Kiolvassa a csomagvesztés százalékát."""
@@ -80,21 +98,35 @@ def ping_host(
     output = f"{completed.stdout}\n{completed.stderr}"
     loss = _parse_loss(output)
     rtt = _parse_rtt(output)
+    sent, received = _parse_counts(output)
+    rtt_min, rtt_avg, rtt_max = _parse_rtt_stats(output)
     success = completed.returncode == 0 and (loss is None or loss < 100.0)
 
     if success:
         return PingResult(
             target=target,
             success=True,
+            status="online",
             rtt_ms=rtt,
             packet_loss_pct=loss if loss is not None else 0.0,
+            sent=sent,
+            received=received,
+            rtt_min_ms=rtt_min,
+            rtt_avg_ms=rtt_avg,
+            rtt_max_ms=rtt_max,
             error=None,
         )
 
     return PingResult(
         target=target,
         success=False,
+        status="offline",
         rtt_ms=rtt,
         packet_loss_pct=loss if loss is not None else 100.0,
+        sent=sent,
+        received=received,
+        rtt_min_ms=rtt_min,
+        rtt_avg_ms=rtt_avg,
+        rtt_max_ms=rtt_max,
         error=f"Nincs válasz: {target}."
     )

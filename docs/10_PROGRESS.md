@@ -6,11 +6,11 @@
 
 | Mező                 | Érték                                                     |
 | -------------------- | --------------------------------------------------------- |
-| Dátum                | 2026-12-23                                                |
-| Verzió               | 0.1.0 (előkészítés + W1S1–W1S3 + W2S1-W2S3)               |
-| Aktuális hét         | 2. hét – Hálózati eszközök felderítése                    |
-| Aktuális mérföldkő   | M2 – Működő eszközfelderítés (kész)                       |
-| Következő munkamenet | **W3S1** – Ping véglegesítése                             |
+| Dátum                | 2026-12-25                                                |
+| Verzió               | 0.1.0 (előkészítés + W1S1–W1S3 + W2S1-W2S3 + W3S1)        |
+| Aktuális hét         | 3. hét – Hálózati diagnosztika                            |
+| Aktuális mérföldkő   | M3 –Diagnosztika CLI-ből (folyamatban, W3S1 kész)         |
+| Következő munkamenet | **W3S2** – DNS diagnosztika dnspythonnal                  |
 | Tesztek állapota     | Nincs még teszt (a pytest beállítva, tesztfájl még nincs) |
 | Blokkoló hibák       | Nincs                                                     |
 
@@ -38,15 +38,17 @@
 - [x] W2S1 – Címek, alhálózatok, konfiguráció-validáció (2026-12-20)
 - [x] W2S2 – Ping sweep felderítés (2026-12-23)
 - [x] W2S3 – ARP, hosztnév, `Device` modell, JSON lista (2026-12-23)
+- [x] W3S1 – Ping véglegesítése: loss %, RTT statisztika, timeout (2026-12-25)
+
  ## Folyamatban lévő feladatok
 
-- Nincs. (A következő lépés a W3S1 munkamenet.)
+- Nincs. (A következő lépés a W3S2 munkamenet.)
 
 ## Hátralévő feladatok (összefoglaló)
 
 - 1. hét: kész (M1 teljesítve)
 - 2. hét: kész (M2 teljesítve)
-- 3. hét: W3S1, W3S2, W3S3 → M3
+- 3. hét: W3S2, W3S3 → M3
 - 4. hét: W4S1, W4S2, W4S3 → M4
 - 5. hét: W5S1, W5S2, W5S3 → M5
 - 6. hét: W6S1, W6S2, W6S3 → M6
@@ -58,14 +60,14 @@ Részletek: `docs/02_ROADMAP.md`, `docs/03_TASKS.md`.
 
 ## Következő munkamenet pontos feladata
 
-**W3S1 – Ping véglegesítése (45 perc)**
+**W3S2 – DNS diagnosztika dnspythonnal (45 perc)**
 
-1. `src/nexora/diagnostics/ping.py`: loss %, RTT statisztika, timeout kezelése.
-2. 0% és 100% loss eset helyes eredmény.
-3. Nincs kezeletlen kivétel.
+1. `src/nexora/diagnostics/dns.py`: domain feloldása dnspythonnal, IP és válaszidő.
+2. Config: `dns.server`, `dns.timeout_sec` használata.
+3. Hiba esetén érthető hibakód és üzenet, nincs kezeletlen kivétel.
 
-Elfogadási kritérium: 0% és 100% loss eset helyes, nincs kezeletlen kivétel.
-Részletek: `docs/02_ROADMAP.md` → W3S1.
+Elfogadási kritérium: érvényes domain IP-t és ms-t ad; hibánál kód és üzenet.
+Részletek: `docs/02_ROADMAP.md` → W3S2.
 
 ## Munkamenet-napló
 Minden munkamenet végén másolható sablon:
@@ -284,4 +286,33 @@ Minden munkamenet végén másolható sablon:
   0.1.0 - W2S3 kész, M2 teljesítve, W3S1 következik
 - Következő munkamenet pontos feladata:
   W3S1 - Ping véglegesítése
+```
+
+```markdown
+### Munkamenet W3S1 – 2026-12-25 (időtartam: 95 perc)
+- Elvégzett feladatok:
+  src/nexora/diagnostics/ping.py (PingResult: sent, received, rtt_min_ms, rtt_avg_ms, rtt_max_ms, status; _parse_counts, _parse_rtt_stats)
+  Linux ping statisztika sor feldolgozása; timeout és hiba esetén status="offline", nincs kivétel
+  src/nexora/config.py (ping.count, ping.timeout_sec ellenőrzés)
+  src/nexora/__main__.py (ping összefoglaló: állapot, csomagok, veszteség, RTT min/avg/max; config értékek alapértelmezésként)
+- Módosított / létrehozott fájlok:
+  src/nexora/diagnostics/ping.py
+  src/nexora/config.py
+  src/nexora/__main__.py
+  docs/03_TASKS.md
+  docs/10_PROGRESS.md
+- Újonnan megtanult fogalmak:
+  több csoportos regex (group(1), group(2), group(3))
+  min/avg/max RTT sor parse-olása
+  állapot mező (online/offline) az eredményben
+  config értékek használata alapértelmezésként
+- Hibák és megoldásuk:
+  _parse_counts 0, 0-t adott: hiányzó vessző a "transmitted" után a mintában
+  discover --json [] másik hálózaton: az allowed_cidrs a régi alhálózatra mutat (nem hiba)
+- Tesztek eredménye (pytest -q):
+  Nincs még teszt.
+- Aktuális projektállapot:
+  0.1.0 - W3S1 kész, W3S2 következik
+- Következő munkamenet pontos feladata:
+  W3S2 - DNS diagnosztika dnspythonnal
 ```
