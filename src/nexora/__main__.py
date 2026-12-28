@@ -14,6 +14,7 @@ from nexora.discovery.scanner import ping_sweep
 from nexora.models import Device
 from nexora.network import load_allowed_networks
 
+from nexora.diagnostics.dns import resolve_domain
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
@@ -55,6 +56,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--json",
         action="store_true",
         help="a találatok kiírása JSON formátumban",
+    )
+
+    dns_parser = subparsers.add_parser("dns", help="domain név feloldása")
+    dns_parser.add_argument("domain", help="a feloldandó domain név")
+    dns_parser.add_argument(
+        "--server",
+        default=None,
+        help="a használandó DNS szerver IP címe (alapértelmezés: a config dns.server)",
     )
 
     return parser
@@ -135,6 +144,21 @@ def main(argv: list[str] | None = None) -> int:
                 indent=2,
                 default=lambda o: o.isoformat() if hasattr(o, "isoformat") else str(o),
             ))
+        return 0
+
+    if args.command == "dns":
+        dns_cfg = config.get("dns", {})
+        server = args.server if args.server is not None else dns_cfg.get("server")
+        timeout = float(dns_cfg.get("timeout_sec", 2))
+        result = resolve_domain(args.domain, server=server, timeout=timeout)
+        if not result.success:
+            print(f"Hiba: {result.error_code} - {result.error_message}", file=sys.stderr)
+            return 1
+
+        server_text = result.server or "rendszer szerver"
+        print(f"{result.domain} -> {', '.join(result.resolved_ips)}")
+        print(f"  Szerver: {server_text}")
+        print(f"  Válaszidő: {result.response_time_ms:.1f} ms")
         return 0
 
     version = config["app"].get("version", __version__)

@@ -6,11 +6,11 @@
 
 | Mező                 | Érték                                                     |
 | -------------------- | --------------------------------------------------------- |
-| Dátum                | 2026-12-25                                                |
-| Verzió               | 0.1.0 (előkészítés + W1S1–W1S3 + W2S1-W2S3 + W3S1)        |
+| Dátum                | 2026-12-28                                                |
+| Verzió               | 0.1.0 (előkészítés + W1S1–W1S3 + W2S1-W2S3 + W3S1 + W3S2) |
 | Aktuális hét         | 3. hét – Hálózati diagnosztika                            |
-| Aktuális mérföldkő   | M3 –Diagnosztika CLI-ből (folyamatban, W3S1 kész)         |
-| Következő munkamenet | **W3S2** – DNS diagnosztika dnspythonnal                  |
+| Aktuális mérföldkő   | M3 –Diagnosztika CLI-ből (folyamatban, W3S2 kész)         |
+| Következő munkamenet | **W3S3** – Portellenőrzés és egységes CLI                 |
 | Tesztek állapota     | Nincs még teszt (a pytest beállítva, tesztfájl még nincs) |
 | Blokkoló hibák       | Nincs                                                     |
 
@@ -39,16 +39,17 @@
 - [x] W2S2 – Ping sweep felderítés (2026-12-23)
 - [x] W2S3 – ARP, hosztnév, `Device` modell, JSON lista (2026-12-23)
 - [x] W3S1 – Ping véglegesítése: loss %, RTT statisztika, timeout (2026-12-25)
+- [x] W3S2 – DNS diagnosztika dnspythonnal (2026-12-28)
 
  ## Folyamatban lévő feladatok
 
-- Nincs. (A következő lépés a W3S2 munkamenet.)
+- Nincs. (A következő lépés a W3S3 munkamenet.)
 
 ## Hátralévő feladatok (összefoglaló)
 
 - 1. hét: kész (M1 teljesítve)
 - 2. hét: kész (M2 teljesítve)
-- 3. hét: W3S2, W3S3 → M3
+- 3. hét: W3S3 → M3
 - 4. hét: W4S1, W4S2, W4S3 → M4
 - 5. hét: W5S1, W5S2, W5S3 → M5
 - 6. hét: W6S1, W6S2, W6S3 → M6
@@ -60,14 +61,14 @@ Részletek: `docs/02_ROADMAP.md`, `docs/03_TASKS.md`.
 
 ## Következő munkamenet pontos feladata
 
-**W3S2 – DNS diagnosztika dnspythonnal (45 perc)**
+**W3S3 – Portellenőrzés és egységes CLI (60 perc)**
 
-1. `src/nexora/diagnostics/dns.py`: domain feloldása dnspythonnal, IP és válaszidő.
-2. Config: `dns.server`, `dns.timeout_sec` használata.
-3. Hiba esetén érthető hibakód és üzenet, nincs kezeletlen kivétel.
+1. `src/nexora/diagnostics/ports.py`: `SERVICES`, `check_port`, `scan_ports` (portszám-korlát).
+2. `config.yaml` `ports.allowed_targets` ellenőrzése; nem engedélyezett cél → megtagadás.
+3. CLI: `python -m nexora ports <ip> --range 1-1024`; `--help` áttekintése.
 
-Elfogadási kritérium: érvényes domain IP-t és ms-t ad; hibánál kód és üzenet.
-Részletek: `docs/02_ROADMAP.md` → W3S2.
+Elfogadási kritérium: engedély és portszám-korlát érvényesül; nyitott portok szolgáltatásnévvel.
+Részletek: `docs/02_ROADMAP.md` → W3S3.
 
 ## Munkamenet-napló
 Minden munkamenet végén másolható sablon:
@@ -316,3 +317,38 @@ Minden munkamenet végén másolható sablon:
 - Következő munkamenet pontos feladata:
   W3S2 - DNS diagnosztika dnspythonnal
 ```
+
+```markdown
+### Munkamenet W3S2 – 2026-12-28 (időtartam: 105 perc)
+- Elvégzett feladatok:
+  src/nexora/diagnostics/dns.py (DnsResult dataclass, resolve_domain: dnspython Resolver, válaszidő ms-ban, hibaágak NXDOMAIN, NO_ANSWER, TIMEOUT, NO_NAMESERVERS)
+  domain validáció (SEC-10): üres/hibás domain → INVALID_DOMAIN, hibás szerver IP → INVALID_SERVER, lekérdezés nélkül
+  src/nexora/__main__.py (dns alparancs: domain, --server; config dns.server és dns.timeout_sec használata)
+- Módosított / létrehozott fájlok:
+  src/nexora/diagnostics/dns.py
+  src/nexora/__main__.py
+  docs/03_TASKS.md
+  docs/10_PROGRESS.md
+- Újonnan megtanult fogalmak:
+  DNS feloldás, A rekord, rekurzív névszerver
+  dnspython dns.resolver.Resolver, lifetime és timeout
+  kivételtípusok: NXDOMAIN, NoAnswer, LifetimeTimeout, NoNameservers
+  domain név szabályai, regex validáció
+  ipaddress.ip_address a szerver ellenőrzésére
+- Hibák és megoldásuk:
+  ModuleNotFoundError: venv nem volt aktív / más Python; python -m pip install dnspython
+  time.perf.counter() elírás → time.perf_counter()
+  hiányzó import dns.resolver
+  domain == server rossz feltétel → if server:
+  vessző a dataclass mezők végén (tuple lett) → vessző nélkül, soronként
+  "domain," és args.commadn elírás
+  "!" a bash-ben történelem-hivatkozás → aposztrófba tett parancs
+  siker/hiba ág felcserélése a dns ágban
+- Tesztek eredménye (`pytest -q`):
+  Nincs még teszt.
+- Aktuális projektállapot:
+  0.1.0 - W3S2 kész, W3S3 következik
+- Következő munkamenet pontos feladata:
+  W3S3 - Portellenőrzés és egységes CLI
+```
+

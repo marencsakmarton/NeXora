@@ -9,7 +9,7 @@ A részletes feladatleírások (11 ponttal) a `docs/02_ROADMAP.md`-ban vannak.
 | Kategória                           | Darab | Kész | Folyamatban | Todo |
 | ----------------------------------- | ----- | ---- | ----------- | ---- |
 | Előkészítés / dokumentáció          | 18    | 18   | 0           | 0    |
-| Fejlesztési feladatok (W1S1 – W8S3) | 24    | 7    | 0           | 17   |
+| Fejlesztési feladatok (W1S1 – W8S3) | 24    | 8    | 0           | 16   |
 
 > Frissítés minden munkamenet után! Az aktuális állapot részletesen: `docs/10_PROGRESS.md`.
 
@@ -69,7 +69,7 @@ A részletes feladatleírások (11 ponttal) a `docs/02_ROADMAP.md`-ban vannak.
 | ID   | Feladat                                              | Prio | Idő     | Elfogadási kritérium                                  | Státusz |
 | ---- | ---------------------------------------------------- | ---- | ------- | ----------------------------------------------------- | ------- |
 | W3S1 | Ping véglegesítése: loss %, RTT statisztika, timeout | P0   | 45 perc | 0% és 100% loss eset helyes, nincs kezeletlen kivétel | [x]     |
-| W3S2 | DNS diagnosztika dnspythonnal                        | P0   | 45 perc | Érvényes domain IP+ms; hiba kód és üzenet             | [ ]     |
+| W3S2 | DNS diagnosztika dnspythonnal                        | P0   | 45 perc | Érvényes domain IP+ms; hiba kód és üzenet             | [x]     |
 | W3S3 | Portellenőrzés, szolgáltatásnevek, egységes CLI      | P0   | 60 perc | Engedély és portszám-korlát érvényesül                | [ ]     |
 
 **M3:** Diagnosztika CLI-ból. Státusz: [ ]
