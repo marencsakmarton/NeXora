@@ -9,7 +9,7 @@ A részletes feladatleírások (11 ponttal) a `docs/02_ROADMAP.md`-ban vannak.
 | Kategória                           | Darab | Kész | Folyamatban | Todo |
 | ----------------------------------- | ----- | ---- | ----------- | ---- |
 | Előkészítés / dokumentáció          | 18    | 18   | 0           | 0    |
-| Fejlesztési feladatok (W1S1 – W8S3) | 24    | 9    | 0           | 15   |
+| Fejlesztési feladatok (W1S1 – W8S3) | 24    | 10   | 0           | 14   |
 
 > Frissítés minden munkamenet után! Az aktuális állapot részletesen: `docs/10_PROGRESS.md`.
 
@@ -78,11 +78,11 @@ A részletes feladatleírások (11 ponttal) a `docs/02_ROADMAP.md`-ban vannak.
 
 ## 4. hét – Monitorozás és adatbázis
 
-| ID | Feladat | Prio | Idő | Elfogadási kritérium | Státusz |
-|---|---|---|---|---|---|
-| W4S1 | SQLite séma, init, `schema_version` | P0 | 60 perc | Táblák a terv szerint; init idempotens | [ ] |
-| W4S2 | Repository-k és első pytest tesztek | P0 | 60 perc | ≥ 6–8 zöld teszt; minden SQL paraméterezett | [ ] |
-| W4S3 | Monitor folyamat, eseménynapló, naplózás | P0 | 60 perc | `--once` után mérés + event mentve; Ctrl+C szép leállás | [ ] |
+| ID   | Feladat                                  | Prio | Idő     | Elfogadási kritérium                                    | Státusz |
+| ---- | ---------------------------------------- | ---- | ------- | ------------------------------------------------------- | ------- |
+| W4S1 | SQLite séma, init, `schema_version`      | P0   | 60 perc | Táblák a terv szerint; init idempotens                  | [x]     |
+| W4S2 | Repository-k és első pytest tesztek      | P0   | 60 perc | ≥ 6–8 zöld teszt; minden SQL paraméterezett             | [ ]     |
+| W4S3 | Monitor folyamat, eseménynapló, naplózás | P0   | 60 perc | `--once` után mérés + event mentve; Ctrl+C szép leállás | [ ]     |
 
 **M4:** Folyamatos monitorozás SQLite-ba. Státusz: [ ]
 

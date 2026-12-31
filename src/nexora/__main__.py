@@ -17,6 +17,9 @@ from nexora.network import load_allowed_networks
 from nexora.diagnostics.dns import resolve_domain
 from nexora.diagnostics.ports import OPEN, SERVICES, parse_range, scan_ports
 
+
+from nexora.storage.db import init_db
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="nexora",
@@ -74,6 +77,10 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="porttartomány, pl.1-1024 (alapértelmezés: a config ports.default_range)",
     )
+
+    db_parser = subparsers.add_parser("db", help="Adatbázis kezelése")
+    db_sub = db_parser.add_subparsers(dest="db_command")
+    db_sub.add_parser("init", help="Adatbázis és táblák létrehozása")
 
     return parser
 
@@ -199,6 +206,23 @@ def main(argv: list[str] | None = None) -> int:
         open_count = sum(1 for r in results if r.state == OPEN)
         print(f"Nyitott portok: {open_count}")
         return 0
+
+
+    if args.command == "db":
+        if args.db_command == "init":
+            db_path = config["database"]["path"]
+            conn = init_db(db_path)
+            rows = conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name"
+            ).fetchall()
+            conn.close()
+            tables = [r["name"] for r in rows]
+            print(f"Adatbázis kész: {db_path}")
+            print(f"Táblák ({len(tables)}): {', '.join(tables)}")
+            return 0
+        print("Használat: pyhton -m nexora db init")
+        return 1
+
 
     version = config["app"].get("version", __version__)
     print(f"NeXora {version} - konfiguráció betöltve: {args.config}")

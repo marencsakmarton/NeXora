@@ -4,15 +4,15 @@
 
 ## Aktuális állapot
 
-| Mező                 | Érték                                                            |
-| -------------------- | ---------------------------------------------------------------- |
-| Dátum                | 2026-12-31                                                       |
-| Verzió               | 0.1.0 (előkészítés + W1S1–W1S3 + W2S1-W2S3 + W3S1 + W3S2 + W3S3) |
-| Aktuális hét         | 3. hét – Hálózati diagnosztika                                   |
-| Aktuális mérföldkő   | M3 –Diagnosztika CLI-ből (kész)                                  |
-| Következő munkamenet | **W4S1** – SQLite séma, init, `schema_version`                   |
-| Tesztek állapota     | Nincs még teszt (a pytest beállítva, tesztfájl még nincs)        |
-| Blokkoló hibák       | Nincs                                                            |
+| Mező                 | Érték                                                                   |
+| -------------------- | ----------------------------------------------------------------------- |
+| Dátum                | 2026-12-31                                                              |
+| Verzió               | 0.1.0 (előkészítés + W1S1–W1S3 + W2S1-W2S3 + W3S1 + W3S2 + W3S3 + W4S1) |
+| Aktuális hét         | 4. hét – Monitorozás és adatbázis                                       |
+| Aktuális mérföldkő   | M4 –Folyamatos monitorozás SQLite-ba (folyamatban)                      |
+| Következő munkamenet | **W4S2** – Reporitory-k és első pytest tesztek                          |
+| Tesztek állapota     | Nincs még teszt (a W4S2 hozza az első pytest teszteket)                 |
+| Blokkoló hibák       | Nincs                                                                   |
 
 ## Elvégzett feladatok
 - [x] Megvalósíthatósági elemzés és technológiai döntések (`docs/00_FEASIBILITY_AND_TECH_STACK.md`)
@@ -41,6 +41,7 @@
 - [x] W3S1 – Ping véglegesítése: loss %, RTT statisztika, timeout (2026-12-25)
 - [x] W3S2 – DNS diagnosztika dnspythonnal (2026-12-28)
 - [x] W3S3 – Portellenőrzés és egységes CLI (2026-12-31)
+- [x] W4S1 – SQLite séma, init, `schema_version` (2026-12-31)
 
  ## Folyamatban lévő feladatok
 
@@ -62,14 +63,16 @@ Részletek: `docs/02_ROADMAP.md`, `docs/03_TASKS.md`.
 
 ## Következő munkamenet pontos feladata
 
-**W4S1 – SQLite séma, init, `schema_version` (60 perc)**
+**W4S2 – Repository-k és első pytest tesztek (60 perc)**
 
-1. SQLite adatbázis inicializálása (`CREATE TABLE` a `docs/06_DATABASE.md` terv szerint).
-2. `schema_version` tábla és verziókövetés.
-3. Az init idempotens: többszöri futtatás után is hibátlan.
+1. `src/nexora/storage/devices.py`: `upsert_device`, `get_by_ip`, `get_by_mac`, `list_devices`, `set_status`.
+2. `src/nexora/storage/measurements.py`: `add_measurement`, `get_latest_for_device`, `get_history(device_id, since, until)`, `get_average_rtt`.
+3. `discover --save`: a felderítés eredményének mentése az adatbázisba.
+4. `tests/conftest.py`: `db_connection` fixture memória-adatbázissal. Tesztek: `tests/unit/test_storage_devices.py`, `tests/unit/test_storage_measurements.py`.
+5. Futasd: `pytest -q`.
 
-Elfogadási kritérium: táblák a terv szerint; init idempotens.
-Részletek: `docs/02_ROADMAP.md` → W4S1.
+Elfogadási kritérium: minden SQL paraméterezett; a tesztek memóriában futnak; legalább 6–8 zöld teszt.
+Részletek: `docs/02_ROADMAP.md` → W4S2.
 ## Munkamenet-napló
 Minden munkamenet végén másolható sablon:
 
@@ -385,3 +388,15 @@ Minden munkamenet végén másolható sablon:
   0.1.0 - W3S3 kész, M3 teljesítve, W4S1 következik
 - Következő munkamenet pontos feladata:
   W4S1 - SQLite séma, init, schema_version
+```
+
+```markdown
+### Munkamenet W4S1 – 2026-12-31 (időtartam: 50 perc)
+- Elvégzett feladatok: SQLite séma (`schema.sql`), kapcsolatkezelés és init (`db.py`), `python -m nexora db init` parancs. Az init kétszer lefutott hibátlanul, 11 tábla + `sqlite_sequence`.
+- Módosított / létrehozott fájlok: `src/nexora/storage/__init__.py`, `src/nexora/storage/schema.sql`, `src/nexora/storage/db.py`, `src/nexora/__main__.py`, `docs/03_TASKS.md`, `docs/10_PROGRESS.md`.
+- Újonnan megtanult fogalmak: SQLite tábla, elsődleges kulcs, `AUTOINCREMENT`, `PRAGMA foreign_keys`, `sqlite3.Row`, `executescript`, idempotens init.
+- Hibák és megoldásuk: `path::` elírás a `db.py`-ban (dupla kettőspont → `SyntaxError`); hiányzó `conn = get_connection(path)` és `conn = sqlite3.connect(path)` sorok (`NameError`); hiányzó `path = Path(path)` (`AttributeError`, mert a configból szöveg jön). Mindhárom javítva.
+- Tesztek eredménye (`pytest -q`): nincs még teszt (a W4S2 hozza).
+- Aktuális projektállapot: 0.1.0 – SQLite séma és init kész, W4S2 következik.
+- Következő munkamenet pontos feladata: W4S2 – Repository-k és első pytest tesztek.
+```
