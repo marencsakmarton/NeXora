@@ -15,6 +15,7 @@ from nexora.models import Device
 from nexora.network import load_allowed_networks
 
 from nexora.diagnostics.dns import resolve_domain
+from nexora.diagnostics.ports import OPEN, SERVICES, parse_range, scan_ports
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
@@ -64,6 +65,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--server",
         default=None,
         help="a használandó DNS szerver IP címe (alapértelmezés: a config dns.server)",
+    )
+
+    ports_parser = subparsers.add_parser("ports", help="TCP port szkennelés")
+    ports_parser.add_argument("ip", help="a célpont IP címe")
+    ports_parser.add_argument(
+        "--range",
+        default=None,
+        help="porttartomány, pl.1-1024 (alapértelmezés: a config ports.default_range)",
     )
 
     return parser
@@ -159,6 +168,36 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{result.domain} -> {', '.join(result.resolved_ips)}")
         print(f"  Szerver: {server_text}")
         print(f"  Válaszidő: {result.response_time_ms:.1f} ms")
+        return 0
+
+    if args.command == "ports":
+        ports_cfg = config.get("ports", {})
+        allowed = ports_cfg.get("allowed_targets", [])
+        timeout = float(ports_cfg.get("timeout_sec", 0.5))
+        max_ports = int(ports_cfg.get("max_ports", 64))
+        default_range = str(ports_cfg.get("default_range", "1-1024"))
+
+        if args.ip not in allowed:
+            print(f"Hiba: a célpont nem engedélyezett: {args.ip}", file=sys.stderr)
+            return 1
+
+        range_text = args.range if args.range else default_range
+        try:
+            port_list = parse_range(range_text, max_ports=max_ports)
+        except ValueError as exc:
+            print(f"Hiba: {exc}", file=sys.stderr)
+            return 1
+
+        results = scan_ports(args.ip, port_list, max_ports=max_ports, timeout=timeout)
+
+        print(f"Célpont: {args.ip}, portok: {len(port_list)}")
+        print(f"{'PORT': <7}{'ÁLLAPOT': <10}SZOLGÁLTATÁS")
+        for result in results:
+            service = SERVICES.get(result.port, "")
+            print(f"{result.port:<7}{result.state:<10}{service}")
+
+        open_count = sum(1 for r in results if r.state == OPEN)
+        print(f"Nyitott portok: {open_count}")
         return 0
 
     version = config["app"].get("version", __version__)
