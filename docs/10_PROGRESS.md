@@ -9,8 +9,8 @@
 | Dátum                | 2026-12-31                                                              |
 | Verzió               | 0.1.0 (előkészítés + W1S1–W1S3 + W2S1-W2S3 + W3S1 + W3S2 + W3S3 + W4S1) |
 | Aktuális hét         | 4. hét – Monitorozás és adatbázis                                       |
-| Aktuális mérföldkő   | M4 –Folyamatos monitorozás SQLite-ba (folyamatban)                      |
-| Következő munkamenet | **W4S2** – Reporitory-k és első pytest tesztek                          |
+| Aktuális mérföldkő   | M4 – Folyamatos monitorozás SQLite-ba (folyamatban)                     |
+| Következő munkamenet | **W4S2** – Repository-k és első pytest tesztek                          |
 | Tesztek állapota     | Nincs még teszt (a W4S2 hozza az első pytest teszteket)                 |
 | Blokkoló hibák       | Nincs                                                                   |
 
@@ -45,14 +45,14 @@
 
  ## Folyamatban lévő feladatok
 
-- Nincs. (A következő lépés a W4S1 munkamenet.)
+- Nincs. (A következő lépés a W4S2 munkamenet.)
 
 ## Hátralévő feladatok (összefoglaló)
 
 - 1. hét: kész (M1 teljesítve)
 - 2. hét: kész (M2 teljesítve)
 - 3. hét: kész (M3 teljesítve)
-- 4. hét: W4S1, W4S2, W4S3 → M4
+- 4. hét:W4S2, W4S3 → M4
 - 5. hét: W5S1, W5S2, W5S3 → M5
 - 6. hét: W6S1, W6S2, W6S3 → M6
 - 7. hét: W7S1, W7S2, W7S3 → M7
