@@ -11,7 +11,7 @@
 | Aktuális hét         | 4. hét – Monitorozás és adatbázis                                              |
 | Aktuális mérföldkő   | M4 – Folyamatos monitorozás SQLite-ba (folyamatban)                            |
 | Következő munkamenet | **W4S3** – Monitor folyamat, eseménynapló, naplózás                            |
-| Tesztek állapota     | Nincs még teszt (a W4S2 hozza az első pytest teszteket)                        |
+| Tesztek állapota     | 9 teszt zöld (`pytest -q`) – 4 eszköz + 5 mérés                                |
 | Blokkoló hibák       | Nincs                                                                          |
 
 ## Elvégzett feladatok
@@ -409,4 +409,6 @@ Minden munkamenet végén másolható sablon:
 - Újonnan megtanult fogalmak: `INSERT ... ON CONFLICT DO UPDATE`, `COALESCE(excluded.x, devices.x)`, `cur.lastrowid`, `UPDATE` után nincs `fetchone()`, `AVG()` üres táblánál `NULL`, pytest fixture (`yield`), `pytest.raises`.
 - Hibák és megoldásuk: elírt kulcsok (`reveived`, `get_latst_for_device`); a fájl neve `measurement.py` volt a `measurements.py` helyett (`ModuleNotFoundError`); teszt függvény neve nem `test_`-tel kezdődött; hiányzó import (`NameError`); behúzási hiba; `device_id: =` (`SyntaxError`); `set_status` hívásából hiányzó `device_id`; a `mac` felülírása `NULL`-lal (megoldás: `COALESCE`). Mind javítva.
 - Tesztek eredménye (`pytest -q`): 9 passed (4 eszköz + 5 mérés).
+- Aktuális projektállapot: 0.1.0 – repository-k és tesztek kész, W4S3 következik.
+- Következő munkamenet pontos feladata: W4S3 – Monitor folyamat, eseménynapló, naplózás.
 ```
