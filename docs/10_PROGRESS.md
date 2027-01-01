@@ -4,15 +4,15 @@
 
 ## Aktuális állapot
 
-| Mező                 | Érték                                                                   |
-| -------------------- | ----------------------------------------------------------------------- |
-| Dátum                | 2026-12-31                                                              |
-| Verzió               | 0.1.0 (előkészítés + W1S1–W1S3 + W2S1-W2S3 + W3S1 + W3S2 + W3S3 + W4S1) |
-| Aktuális hét         | 4. hét – Monitorozás és adatbázis                                       |
-| Aktuális mérföldkő   | M4 – Folyamatos monitorozás SQLite-ba (folyamatban)                     |
-| Következő munkamenet | **W4S2** – Repository-k és első pytest tesztek                          |
-| Tesztek állapota     | Nincs még teszt (a W4S2 hozza az első pytest teszteket)                 |
-| Blokkoló hibák       | Nincs                                                                   |
+| Mező                 | Érték                                                                          |
+| -------------------- | ------------------------------------------------------------------------------ |
+| Dátum                | 2027-01-01                                                                     |
+| Verzió               | 0.1.0 (előkészítés + W1S1–W1S3 + W2S1-W2S3 + W3S1 + W3S2 + W3S3 + W4S1 + W4S2) |
+| Aktuális hét         | 4. hét – Monitorozás és adatbázis                                              |
+| Aktuális mérföldkő   | M4 – Folyamatos monitorozás SQLite-ba (folyamatban)                            |
+| Következő munkamenet | **W4S3** – Monitor folyamat, eseménynapló, naplózás                            |
+| Tesztek állapota     | Nincs még teszt (a W4S2 hozza az első pytest teszteket)                        |
+| Blokkoló hibák       | Nincs                                                                          |
 
 ## Elvégzett feladatok
 - [x] Megvalósíthatósági elemzés és technológiai döntések (`docs/00_FEASIBILITY_AND_TECH_STACK.md`)
@@ -42,17 +42,18 @@
 - [x] W3S2 – DNS diagnosztika dnspythonnal (2026-12-28)
 - [x] W3S3 – Portellenőrzés és egységes CLI (2026-12-31)
 - [x] W4S1 – SQLite séma, init, `schema_version` (2026-12-31)
+- [x] W4S2 – Repository-k: devices.py, measurements.py, első pytest tesztek
 
  ## Folyamatban lévő feladatok
 
-- Nincs. (A következő lépés a W4S2 munkamenet.)
+- Nincs. (A következő lépés a W4S3 munkamenet.)
 
 ## Hátralévő feladatok (összefoglaló)
 
 - 1. hét: kész (M1 teljesítve)
 - 2. hét: kész (M2 teljesítve)
 - 3. hét: kész (M3 teljesítve)
-- 4. hét:W4S2, W4S3 → M4
+- 4. hét: W4S3 → M4
 - 5. hét: W5S1, W5S2, W5S3 → M5
 - 6. hét: W6S1, W6S2, W6S3 → M6
 - 7. hét: W7S1, W7S2, W7S3 → M7
@@ -63,16 +64,16 @@ Részletek: `docs/02_ROADMAP.md`, `docs/03_TASKS.md`.
 
 ## Következő munkamenet pontos feladata
 
-**W4S2 – Repository-k és első pytest tesztek (60 perc)**
+**W4S3 – Monitor folyamat, eseménynapló, naplózás (60 perc)**
 
-1. `src/nexora/storage/devices.py`: `upsert_device`, `get_by_ip`, `get_by_mac`, `list_devices`, `set_status`.
-2. `src/nexora/storage/measurements.py`: `add_measurement`, `get_latest_for_device`, `get_history(device_id, since, until)`, `get_average_rtt`.
-3. `discover --save`: a felderítés eredményének mentése az adatbázisba.
-4. `tests/conftest.py`: `db_connection` fixture memória-adatbázissal. Tesztek: `tests/unit/test_storage_devices.py`, `tests/unit/test_storage_measurements.py`.
-5. Futasd: `pytest -q`.
+1. `src/nexora/logging_setup.py`: a Python `logging` beállítása (fájlba és konzolra, szint a configból).
+2. `src/nexora/storage/events.py`: esemény írása (`add_event`) és lekérdezése (`list_events`) az `events` táblából.
+3. `src/nexora/monitoring/monitor.py`: mérési ciklus `asyncio`-szal; egy eszköz pingelése, az eredmény mentése a `measurements` táblába, esemény írása.
+4. `python -m nexora monitor [--once]`: a monitor indítása; `--once` esetén egyetlen mérés, majd kilépés; Ctrl+C-ra szép leállás.
+5. `tests/unit/test_storage_events.py`: esemény írása és lekérdezése; legalább 1–2 új teszt a monitor egy lépésére.
 
-Elfogadási kritérium: minden SQL paraméterezett; a tesztek memóriában futnak; legalább 6–8 zöld teszt.
-Részletek: `docs/02_ROADMAP.md` → W4S2.
+Elfogadási kritérium: `--once` után mérés + event mentve; Ctrl+C szép leállás.
+Részletek: `docs/02_ROADMAP.md` → W4S3.
 ## Munkamenet-napló
 Minden munkamenet végén másolható sablon:
 
@@ -399,4 +400,13 @@ Minden munkamenet végén másolható sablon:
 - Tesztek eredménye (`pytest -q`): nincs még teszt (a W4S2 hozza).
 - Aktuális projektállapot: 0.1.0 – SQLite séma és init kész, W4S2 következik.
 - Következő munkamenet pontos feladata: W4S2 – Repository-k és első pytest tesztek.
+```
+
+```markdown
+### Munkamenet W4S2 – 2027-01-01 (időtartam: 100 perc)
+- Elvégzett feladatok: `devices.py` öt függvénye (`upsert_device`, `get_by_ip`, `get_by_mac`, `list_devices`, `set_status`), `measurements.py` négy függvénye (`add_measurement`, `get_latest_for_device`, `get_history`, `get_average_rtt`), `tests/conftest.py` `db_connection` fixture, 4 eszköz-teszt és 5 mérés-teszt.
+- Módosított / létrehozott fájlok: `src/nexora/storage/devices.py`, `src/nexora/storage/measurements.py`, `tests/conftest.py`, `tests/unit/test_storage_devices.py`, `tests/unit/test_storage_measurements.py`, `docs/03_TASKS.md`, `docs/10_PROGRESS.md`.
+- Újonnan megtanult fogalmak: `INSERT ... ON CONFLICT DO UPDATE`, `COALESCE(excluded.x, devices.x)`, `cur.lastrowid`, `UPDATE` után nincs `fetchone()`, `AVG()` üres táblánál `NULL`, pytest fixture (`yield`), `pytest.raises`.
+- Hibák és megoldásuk: elírt kulcsok (`reveived`, `get_latst_for_device`); a fájl neve `measurement.py` volt a `measurements.py` helyett (`ModuleNotFoundError`); teszt függvény neve nem `test_`-tel kezdődött; hiányzó import (`NameError`); behúzási hiba; `device_id: =` (`SyntaxError`); `set_status` hívásából hiányzó `device_id`; a `mac` felülírása `NULL`-lal (megoldás: `COALESCE`). Mind javítva.
+- Tesztek eredménye (`pytest -q`): 9 passed (4 eszköz + 5 mérés).
 ```
